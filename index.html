@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Team</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
+        }
+
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(34, 197, 94, 0.2);
+        }
+
+        .tab-active {
+            background: linear-gradient(135deg, #22c55e 0%, #eab308 100%);
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #22c55e 0%, #eab308 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+    </style>
+</head>
+
+<body class="min-h-screen text-gray-100">
+
+    <!-- Header -->
+    <header class="bg-black/50 backdrop-blur-sm border-b border-green-500/20 sticky top-0 z-50">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <h1 class="text-3xl font-bold gradient-text">Our Organization</h1>
+                <button id="backBtn"
+                    class="hidden bg-gradient-to-r from-green-500 to-yellow-500 text-black px-6 py-2 rounded-lg font-semibold hover:opacity-90 transition">
+                    <i class="fas fa-arrow-left mr-2"></i>Back to Team
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <div class="container mx-auto px-6 py-12">
+
+        <!-- Team Grid View -->
+        <div id="teamGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+            <!-- Cards will be generated here -->
+        </div>
+
+        <!-- Individual Profile View -->
+        <div id="profileView" class="hidden">
+            <!-- Profile Header -->
+            <div
+                class="bg-gradient-to-r from-green-500/10 to-yellow-500/10 border border-green-500/30 rounded-2xl p-8 mb-8">
+                <div class="flex flex-col md:flex-row items-center gap-6">
+                    <div
+                        class="w-32 h-32 rounded-full bg-gradient-to-br from-green-500 to-yellow-500 flex items-center justify-center text-4xl font-bold text-black">
+                        <span id="profileInitials"></span>
+                    </div>
+                    <div class="flex-1 text-center md:text-left">
+                        <h2 id="profileName" class="text-4xl font-bold gradient-text mb-2"></h2>
+                        <p id="profilePosition" class="text-xl text-gray-400 mb-4"></p>
+                        <p id="profileQuote" class="text-lg italic text-green-400 mb-4"></p>
+                        <div id="profileSocial" class="flex gap-4 justify-center md:justify-start">
+                            <!-- Social links will be inserted here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tabs -->
+            <div class="flex gap-2 mb-8 overflow-x-auto pb-2">
+                <button class="tab-btn tab-active px-6 py-3 rounded-lg font-semibold whitespace-nowrap"
+                    data-tab="gallery">
+                    <i class="fas fa-images mr-2"></i>Gallery
+                </button>
+                <button
+                    class="tab-btn bg-gray-800 hover:bg-gray-700 px-6 py-3 rounded-lg font-semibold whitespace-nowrap"
+                    data-tab="projects">
+                    <i class="fas fa-briefcase mr-2"></i>Projects
+                </button>
+                <button
+                    class="tab-btn bg-gray-800 hover:bg-gray-700 px-6 py-3 rounded-lg font-semibold whitespace-nowrap"
+                    data-tab="experience">
+                    <i class="fas fa-chart-line mr-2"></i>Experience
+                </button>
+                <button
+                    class="tab-btn bg-gray-800 hover:bg-gray-700 px-6 py-3 rounded-lg font-semibold whitespace-nowrap"
+                    data-tab="skills">
+                    <i class="fas fa-star mr-2"></i>Skills
+                </button>
+                <button
+                    class="tab-btn bg-gray-800 hover:bg-gray-700 px-6 py-3 rounded-lg font-semibold whitespace-nowrap"
+                    data-tab="achievements">
+                    <i class="fas fa-trophy mr-2"></i>Achievements
+                </button>
+                <button
+                    class="tab-btn bg-gray-800 hover:bg-gray-700 px-6 py-3 rounded-lg font-semibold whitespace-nowrap"
+                    data-tab="contact">
+                    <i class="fas fa-envelope mr-2"></i>Contact
+                </button>
+            </div>
+
+            <!-- Tab Content -->
+            <div id="tabContent" class="bg-gray-900/50 border border-green-500/20 rounded-2xl p-8">
+                <!-- Content will be dynamically loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Sample data for 30 people
+        const positions = [
+            'Chief Executive Officer', 'Chief Technology Officer', 'Chief Operating Officer',
+            'VP of Engineering', 'VP of Sales', 'VP of Marketing', 'VP of Finance',
+            'Senior Software Engineer', 'Senior Data Scientist', 'Senior Product Manager',
+            'Lead Designer', 'Lead Developer', 'Marketing Manager', 'Sales Manager',
+            'HR Manager', 'Project Manager', 'Business Analyst', 'UX Designer',
+            'Full Stack Developer', 'Backend Developer', 'Frontend Developer',
+            'Data Analyst', 'DevOps Engineer', 'QA Engineer', 'Content Writer',
+            'Social Media Manager', 'Customer Success Manager', 'Account Executive',
+            'Financial Analyst', 'Operations Coordinator'
+        ];
+
+        const quotes = [
+            "Innovation distinguishes between a leader and a follower.",
+            "The only way to do great work is to love what you do.",
+            "Success is not final, failure is not fatal.",
+            "Dream big, work hard, stay focused.",
+            "Quality is not an act, it is a habit.",
+            "Excellence is not a destination; it is a continuous journey.",
+            "The future belongs to those who believe in their dreams.",
+            "Hard work beats talent when talent doesn't work hard.",
+            "Success is the sum of small efforts repeated day in and day out.",
+            "Don't watch the clock; do what it does. Keep going."
+        ];
+
+        const names = [
+            'Alex Johnson', 'Maria Garcia', 'James Smith', 'Sarah Chen', 'Michael Brown',
+            'Emily Davis', 'David Wilson', 'Jessica Martinez', 'Robert Taylor', 'Linda Anderson',
+            'William Thomas', 'Patricia Jackson', 'Christopher White', 'Jennifer Harris', 'Daniel Martin',
+            'Elizabeth Thompson', 'Matthew Garcia', 'Susan Rodriguez', 'Joseph Lee', 'Karen Walker',
+            'Charles Hall', 'Nancy Allen', 'Thomas Young', 'Lisa King', 'Mark Wright',
+            'Betty Lopez', 'Donald Hill', 'Sandra Scott', 'Paul Green', 'Ashley Adams'
+        ];
+
+        const people = names.map((name, i) => ({
+            id: i + 1,
+            name: name,
+            position: positions[i],
+            quote: quotes[i % quotes.length],
+            social: {
+                linkedin: '#',
+                twitter: '#',
+                github: '#',
+                email: `${name.toLowerCase().replace(' ', '.')}@company.com`
+            },
+            gallery: Array(6).fill(0).map((_, idx) => `https://picsum.photos/400/300?random=${i * 10 + idx}`),
+            projects: [
+                { name: 'Project Alpha', description: 'Led development of innovative solution', year: '2024' },
+                { name: 'Project Beta', description: 'Collaborated on cross-functional initiative', year: '2023' },
+                { name: 'Project Gamma', description: 'Delivered high-impact results', year: '2023' }
+            ],
+            experience: [
+                { company: 'Current Company', role: positions[i], period: '2022 - Present' },
+                { company: 'Previous Corp', role: 'Senior Role', period: '2019 - 2022' },
+                { company: 'Startup Inc', role: 'Mid-level Position', period: '2016 - 2019' }
+            ],
+            skills: ['Leadership', 'Strategic Planning', 'Team Management', 'Innovation', 'Communication', 'Problem Solving'],
+            achievements: [
+                'Employee of the Year 2023',
+                'Led team to 150% target achievement',
+                'Implemented cost-saving initiative ($500K savings)',
+                'Published industry research paper'
+            ]
+        }));
+
+        // Generate team cards
+        const teamGrid = document.getElementById('teamGrid');
+        people.forEach(person => {
+            const initials = person.name.split(' ').map(n => n[0]).join('');
+            const card = document.createElement('div');
+            card.className = 'card-hover bg-gray-900/80 border border-green-500/30 rounded-xl p-6 cursor-pointer';
+            card.innerHTML = `
+                <div class="flex flex-col items-center text-center">
+                    <div class="w-20 h-20 rounded-full bg-gradient-to-br from-green-500 to-yellow-500 flex items-center justify-center text-2xl font-bold text-black mb-4">
+                        ${initials}
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-1">${person.name}</h3>
+                    <p class="text-sm text-gray-400">${person.position}</p>
+                </div>
+            `;
+            card.onclick = () => showProfile(person);
+            teamGrid.appendChild(card);
+        });
+
+        // Show profile
+        function showProfile(person) {
+            document.getElementById('teamGrid').classList.add('hidden');
+            document.getElementById('profileView').classList.remove('hidden');
+            document.getElementById('backBtn').classList.remove('hidden');
+
+            const initials = person.name.split(' ').map(n => n[0]).join('');
+            document.getElementById('profileInitials').textContent = initials;
+            document.getElementById('profileName').textContent = person.name;
+            document.getElementById('profilePosition').textContent = person.position;
+            document.getElementById('profileQuote').textContent = `"${person.quote}"`;
+
+            const socialDiv = document.getElementById('profileSocial');
+            socialDiv.innerHTML = `
+                <a href="${person.social.linkedin}" class="text-green-400 hover:text-green-300 text-2xl"><i class="fab fa-linkedin"></i></a>
+                <a href="${person.social.twitter}" class="text-green-400 hover:text-green-300 text-2xl"><i class="fab fa-twitter"></i></a>
+                <a href="${person.social.github}" class="text-green-400 hover:text-green-300 text-2xl"><i class="fab fa-github"></i></a>
+                <a href="mailto:${person.social.email}" class="text-green-400 hover:text-green-300 text-2xl"><i class="fas fa-envelope"></i></a>
+            `;
+
+            // Set active tab to gallery
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('tab-active');
+                btn.classList.add('bg-gray-800', 'hover:bg-gray-700');
+            });
+            document.querySelector('[data-tab="gallery"]').classList.add('tab-active');
+            document.querySelector('[data-tab="gallery"]').classList.remove('bg-gray-800', 'hover:bg-gray-700');
+
+            showTab('gallery', person);
+            window.scrollTo(0, 0);
+        }
+
+        // Tab switching
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.addEventListener('click', function () {
+                document.querySelectorAll('.tab-btn').forEach(b => {
+                    b.classList.remove('tab-active');
+                    b.classList.add('bg-gray-800', 'hover:bg-gray-700');
+                });
+                this.classList.add('tab-active');
+                this.classList.remove('bg-gray-800', 'hover:bg-gray-700');
+
+                const currentPerson = people.find(p => p.name === document.getElementById('profileName').textContent);
+                showTab(this.dataset.tab, currentPerson);
+            });
+        });
+
+        // Show tab content
+        function showTab(tab, person) {
+            const content = document.getElementById('tabContent');
+
+            switch (tab) {
+                case 'gallery':
+                    content.innerHTML = `
+                        <h3 class="text-2xl font-bold gradient-text mb-6">Photo Gallery</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                            ${person.gallery.map(img => `
+                                <img src="${img}" alt="Gallery image" class="w-full h-48 object-cover rounded-lg border-2 border-green-500/30 hover:border-green-500 transition">
+                            `).join('')}
+                        </div>
+                    `;
+                    break;
+                case 'projects':
+                    content.innerHTML = `
+                        <h3 class="text-2xl font-bold gradient-text mb-6">Projects</h3>
+                        <div class="space-y-4">
+                            ${person.projects.map(proj => `
+                                <div class="bg-black/30 border border-green-500/20 rounded-lg p-6">
+                                    <div class="flex justify-between items-start mb-2">
+                                        <h4 class="text-xl font-semibold text-green-400">${proj.name}</h4>
+                                        <span class="text-yellow-400 font-semibold">${proj.year}</span>
+                                    </div>
+                                    <p class="text-gray-300">${proj.description}</p>
+                                </div>
+                            `).join('')}
+                        </div>
+                    `;
+                    break;
+                case 'experience':
+                    content.innerHTML = `
+                        <h3 class="text-2xl font-bold gradient-text mb-6">Work Experience</h3>
+                        <div class="space-y-4">
+                            ${person.experience.map(exp => `
+                                <div class="bg-black/30 border border-green-500/20 rounded-lg p-6">
+                                    <h4 class="text-xl font-semibold text-green-400 mb-1">${exp.role}</h4>
+                                    <p class="text-lg text-white mb-2">${exp.company}</p>
+                                    <p class="text-yellow-400">${exp.period}</p>
+                                </div>
+                            `).join('')}
+                        </div>
+                    `;
+                    break;
+                case 'skills':
+                    content.innerHTML = `
+                        <h3 class="text-2xl font-bold gradient-text mb-6">Skills & Expertise</h3>
+                        <div class="flex flex-wrap gap-3">
+                            ${person.skills.map(skill => `
+                                <span class="bg-gradient-to-r from-green-500/20 to-yellow-500/20 border border-green-500/50 px-6 py-3 rounded-full text-lg font-semibold">
+                                    ${skill}
+                                </span>
+                            `).join('')}
+                        </div>
+                    `;
+                    break;
+                case 'achievements':
+                    content.innerHTML = `
+                        <h3 class="text-2xl font-bold gradient-text mb-6">Achievements</h3>
+                        <div class="space-y-3">
+                            ${person.achievements.map(achievement => `
+                                <div class="flex items-start gap-4 bg-black/30 border border-green-500/20 rounded-lg p-4">
+                                    <i class="fas fa-trophy text-yellow-400 text-2xl mt-1"></i>
+                                    <p class="text-lg text-gray-200">${achievement}</p>
+                                </div>
+                            `).join('')}
+                        </div>
+                    `;
+                    break;
+                case 'contact':
+                    content.innerHTML = `
+                        <h3 class="text-2xl font-bold gradient-text mb-6">Contact Information</h3>
+                        <div class="bg-black/30 border border-green-500/20 rounded-lg p-6 space-y-4">
+                            <div class="flex items-center gap-4">
+                                <i class="fas fa-envelope text-green-400 text-2xl w-8"></i>
+                                <a href="mailto:${person.social.email}" class="text-lg text-gray-200 hover:text-green-400">${person.social.email}</a>
+                            </div>
+                            <div class="flex items-center gap-4">
+                                <i class="fab fa-linkedin text-green-400 text-2xl w-8"></i>
+                                <a href="${person.social.linkedin}" class="text-lg text-gray-200 hover:text-green-400">LinkedIn Profile</a>
+                            </div>
+                            <div class="flex items-center gap-4">
+                                <i class="fab fa-twitter text-green-400 text-2xl w-8"></i>
+                                <a href="${person.social.twitter}" class="text-lg text-gray-200 hover:text-green-400">Twitter Profile</a>
+                            </div>
+                            <div class="flex items-center gap-4">
+                                <i class="fab fa-github text-green-400 text-2xl w-8"></i>
+                                <a href="${person.social.github}" class="text-lg text-gray-200 hover:text-green-400">GitHub Profile</a>
+                            </div>
+                        </div>
+                    `;
+                    break;
+            }
+        }
+
+        // Back button
+        document.getElementById('backBtn').onclick = () => {
+            document.getElementById('teamGrid').classList.remove('hidden');
+            document.getElementById('profileView').classList.add('hidden');
+            document.getElementById('backBtn').classList.add('hidden');
+            window.scrollTo(0, 0);
+        };
+    </script>
+</body>
+
+</html>
